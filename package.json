@@ -1,0 +1,15 @@
+{
+  "name": "nosql-backend-zero",
+  "version": "1.0.0",
+  "description": "Hyu test backend",
+  "main": "sever.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node sever.js"
+  },
+  "author": "Hyu",
+  "license": "ISC",
+  "dependencies": {
+    "express": "4.18.2"
+  }
+}
