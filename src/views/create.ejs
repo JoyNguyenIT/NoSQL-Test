@@ -1,0 +1,41 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="topnav">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/create-user" class="active">Create New User</a></li>
+        </ul>
+    </div>
+    <div class="form-add-user">
+        <form action="create-user" method="post">
+            <fieldset>
+                <legend>Add new user</legend>
+                <div class="field-item">
+                    <label>Email:</label>
+                    <input name="email" />
+                </div>
+                <div class="field-item">
+                    <label>Name:</label>
+                    <input name="name" />
+                </div>
+                <div class="field-item">
+                    <label>City:</label>
+                    <input name="city" />
+                </div>
+                <div>
+                    <button type="submit">Save</button>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+</body>
+
+</html>

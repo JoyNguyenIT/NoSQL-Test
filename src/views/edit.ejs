@@ -1,0 +1,42 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <div class="topnav">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/create-user">Create New User</a></li>
+        </ul>
+    </div>
+    <div class="form-add-user">
+        <form action="/update-user/<%= userInfor.id %>" method="post">
+            <fieldset>
+                <legend>Update user</legend>
+                <input style="display: none;" value="<%= userInfor.id %>" />
+                <div class="field-item">
+                    <label>Email:</label>
+                    <input name="email" disabled value="<%= userInfor.email %>" />
+                </div>
+                <div class="field-item">
+                    <label>Name:</label>
+                    <input name="name" value="<%= userInfor.name %>" />
+                </div>
+                <div class="field-item">
+                    <label>City:</label>
+                    <input name="city" value="<%= userInfor.city %>" />
+                </div>
+                <div>
+                    <button type="submit">Save</button>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+</body>
+
+</html>
