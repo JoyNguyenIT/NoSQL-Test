@@ -1,19 +1,29 @@
-const connection = require("../config/database");
+
+const User = require("../models/user");
 
 const getAllUser = async () => {
-    const [results, fields] = await connection.query('SELECT * FROM Users u');
+    const results = await User.find({});
     return results
 }
 
 const getUserById = async (id) => {
-    const [results, fields] = await connection.query(`SELECT * FROM Users where Id = ? `, [id]);
-    return results[0];
+    const res = await User.findById(id).exec();
+    return res;
 }
 
 const postUpdateUser = async (id, name, city) => {
-    const [results, fields] = await connection.query(`UPDATE Users SET Name = ?, City = ? WHERE Id = ?`,
-        [name, city, id]);
-    return results;
+    const res = User.updateOne({ _id: id }, { name: name, city: city });
+    return res;
 }
 
-module.exports = { getAllUser, getUserById, postUpdateUser }
+const postCreateUser = async (email, name, city) => {
+    await User.create({ email, name, city });
+    return;
+}
+
+const handleDeleteUser = async (id) => {
+    const res = await User.deleteOne({ _id: id });
+    return res;
+}
+
+module.exports = { getAllUser, getUserById, postUpdateUser, postCreateUser, handleDeleteUser }

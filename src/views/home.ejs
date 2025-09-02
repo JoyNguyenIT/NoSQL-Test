@@ -39,8 +39,11 @@
                     </td>
                     <td>
                         <button><a href="/update-user/<%= listUsers[i].id %>"
-                                style="text-decoration: none;">Edit</a></button>
-                        <button>Delete</button>
+                                style="text-decoration: none; color: black;">Edit</a></button>
+                        <form action="delete/<%= listUsers[i].id %>" method="post">
+                            <button>Delete</button>
+                        </form>
+
                     </td>
                 </tr>
                 <% } %>

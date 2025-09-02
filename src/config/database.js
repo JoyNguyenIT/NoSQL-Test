@@ -1,16 +1,29 @@
-const mysql = require('mysql2/promise');
-require('dotenv').config()
+const mongoose = require('mongoose');
+require('dotenv').config();
 
-const connection = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    database: process.env.DB_NAME,
-    port: +process.env.DB_PORT,
-    password: process.env.DB_PASSWORD,
-    waitForConnections: true,
-    queueLimit: 0,
-    connectionLimit: 10
-});
+var dbState = [
+    { value: 0, label: "disconnected" },
+    { value: 1, label: "connected" },
+    { value: 2, label: "connecting" },
+    { value: 3, label: "disconnecting" }
+];
 
+const connection = async () => {
+    try {
+        await mongoose.connect(process.env.DB_HOST, {
+            dbName: process.env.DB_NAME,
+            user: process.env.DB_USER,
+            pass: process.env.DB_PASSWORD,
+            useNewUrlParser: true,
+            useUnifiedTopology: true,
+        });
 
-module.exports = connection
+        const state = Number(mongoose.connection.readyState);
+        console.log(dbState.find(f => f.value === state).label, "to db ✅");
+
+    } catch (error) {
+        console.log("❌ MongoDB connection error:", error);
+    }
+}
+
+module.exports = connection;

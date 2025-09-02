@@ -1,6 +1,6 @@
-const { name } = require("ejs");
+
 const connection = require("../config/database");
-const { getAllUser, getUserById, postUpdateUser } = require("../services/user.service");
+const { getAllUser, getUserById, postUpdateUser, postCreateUser, handleDeleteUser } = require("../services/user.service");
 
 
 const getHomePage = async (req, res) => {
@@ -13,26 +13,13 @@ const getAbout = (req, res) => {
 }
 
 const getCreatePage = (req, res) => {
-    return res.render('create')
+    return res.render('create');
 }
 
-const postCreateUser = async (req, res) => {
-    const { email, nanme, city } = req.body
-    // const connPromise = connection.promise()
-    // const [rows, fields] = await connPromise.query(
-    //     `INSERT INTO Users (email, name, city) 
-    //     VALUES (${email}, ${name}, ${city})`
-    // );
-    connection.query(
-        'INSERT INTO Users (email, name, city) VALUES (?, ?, ?)',
-        [email, name, city],
-        function (err, results, fields) {
-            if (err) {
-                return res.status(500).send("Insert failed");
-            }
-            return res.send("Insert successful");
-        }
-    );
+const postCreateUserPage = async (req, res) => {
+    const { email, name, city } = req.body;
+    await postCreateUser(email, name, city);
+    return res.redirect('/')
 }
 
 const getUpdateUserPage = async (req, res) => {
@@ -45,7 +32,13 @@ const postUpdateUserPage = async (req, res) => {
     const { id } = req.params
     const { name, city } = req.body
     const notification = await postUpdateUser(id, name, city);
-    res.redirect('/')
+    res.redirect('/');
 }
 
-module.exports = { getHomePage, getAbout, postCreateUser, getCreatePage, getUpdateUserPage, postUpdateUserPage }
+const postDeleteUserPage = async (req, res) => {
+    const { id } = req.params
+    const results = await handleDeleteUser(id);
+    res.redirect('/');
+}
+
+module.exports = { getHomePage, getAbout, postCreateUserPage, getCreatePage, getUpdateUserPage, postUpdateUserPage, postDeleteUserPage }
